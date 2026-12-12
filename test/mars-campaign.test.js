@@ -134,18 +134,56 @@ test('hidden third-way unlock rules work per-sector and reward finding both prio
   assert.equal(Mars.canUnlockHiddenWay(2, { 0: true, 1: true }), true);
 });
 
-test('resolveCampaignEnding produces distinct endings for Perfect Ghost Protocol, Hidden, Scorched, and Bitter Ascent', () => {
+test('radioEvents and choice-reactive briefings respond to previous sector decisions', () => {
+  for (let i = 0; i < Mars.LEVELS.length; i++) {
+    const lv = Mars.LEVELS[i];
+    assert.ok(lv.radioEvents && typeof lv.radioEvents === 'object', `level ${i} missing radioEvents`);
+    assert.ok(typeof lv.radioEvents.hiddenFound === 'string' && lv.radioEvents.hiddenFound.length > 10);
+  }
+  assert.ok(typeof Mars.LEVELS[2].radioEvents.bossWake === 'string');
+  assert.ok(typeof Mars.LEVELS[2].radioEvents.bossDead === 'string');
+
+  // Sector 1 returns default briefing
+  const s1 = Mars.getLevelBriefing(0, []);
+  assert.deepEqual(s1, Mars.LEVELS[0].briefing);
+
+  // Sector 2 reacts distinctly to Sector 1 choices A, B, and C
+  const s2A = Mars.getLevelBriefing(1, [{ choice: 'A' }]);
+  const s2B = Mars.getLevelBriefing(1, [{ choice: 'B' }]);
+  const s2C = Mars.getLevelBriefing(1, [{ choice: 'C' }]);
+  assert.ok(s2A.length >= 2 && s2B.length >= 2 && s2C.length >= 2);
+  assert.notEqual(s2A[0], s2B[0]);
+  assert.notEqual(s2B[0], s2C[0]);
+  assert.notEqual(s2A[0], s2C[0]);
+
+  // Sector 3 reacts distinctly to Sector 2 choices A, B, and C
+  const s3A = Mars.getLevelBriefing(2, [{ choice: 'A' }, { choice: 'A' }]);
+  const s3B = Mars.getLevelBriefing(2, [{ choice: 'A' }, { choice: 'B' }]);
+  const s3C = Mars.getLevelBriefing(2, [{ choice: 'C' }, { choice: 'C' }]);
+  assert.ok(s3A.length >= 2 && s3B.length >= 2 && s3C.length >= 2);
+  assert.notEqual(s3A[0], s3B[0]);
+  assert.notEqual(s3B[0], s3C[0]);
+  assert.notEqual(s3A[0], s3C[0]);
+});
+
+test('resolveCampaignEnding produces distinct endings and reflects Sector 2 leak vs wipe', () => {
   const perfect = Mars.resolveCampaignEnding([{ choice: 'C' }, { choice: 'C' }, { choice: 'C' }]);
   assert.match(perfect.kicker, /PERFECT GHOST PROTOCOL/);
   assert.match(perfect.title, /THIRD WAY/);
 
-  const hidden = Mars.resolveCampaignEnding([{ choice: 'A' }, { choice: 'B' }, { choice: 'C' }]);
-  assert.match(hidden.kicker, /HIDDEN ENDING/);
-  assert.match(hidden.title, /SHADOW HANDLER/);
+  const hiddenLeaked = Mars.resolveCampaignEnding([{ choice: 'A' }, { choice: 'B' }, { choice: 'C' }]);
+  const hiddenWiped = Mars.resolveCampaignEnding([{ choice: 'A' }, { choice: 'A' }, { choice: 'C' }]);
+  assert.match(hiddenLeaked.kicker, /HIDDEN ENDING/);
+  assert.match(hiddenLeaked.title, /SHADOW HANDLER/);
+  assert.notEqual(hiddenLeaked.epilogue, hiddenWiped.epilogue);
 
-  const scorched = Mars.resolveCampaignEnding([{ choice: 'A' }, { choice: 'A' }, { choice: 'A' }]);
-  assert.match(scorched.kicker, /SCORCHED RED DUST/);
+  const scorchedWiped = Mars.resolveCampaignEnding([{ choice: 'A' }, { choice: 'A' }, { choice: 'A' }]);
+  const scorchedLeaked = Mars.resolveCampaignEnding([{ choice: 'A' }, { choice: 'B' }, { choice: 'A' }]);
+  assert.match(scorchedWiped.kicker, /SCORCHED RED DUST/);
+  assert.notEqual(scorchedWiped.epilogue, scorchedLeaked.epilogue);
 
-  const bitter = Mars.resolveCampaignEnding([{ choice: 'B' }, { choice: 'A' }, { choice: 'B' }]);
-  assert.match(bitter.kicker, /BITTER ASCENT/);
+  const bitterWiped = Mars.resolveCampaignEnding([{ choice: 'B' }, { choice: 'A' }, { choice: 'B' }]);
+  const bitterLeaked = Mars.resolveCampaignEnding([{ choice: 'B' }, { choice: 'B' }, { choice: 'B' }]);
+  assert.match(bitterWiped.kicker, /BITTER ASCENT/);
+  assert.notEqual(bitterWiped.epilogue, bitterLeaked.epilogue);
 });
