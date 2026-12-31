@@ -1,6 +1,6 @@
 # Ares-9: Mars Mission
 
-*Ares-9: Mars Mission — created from Val's ideas (VA3FOD), built with Gemini and Grok Bot*
+*Ares-9: Mars Mission — created from Val's ideas, built with Gemini and Grok Bot*
 
 A WebGL 3D sci-fi mystery first-person shooter for **phone** and **desktop**, set across a silent Martian research outpost. Three escalating sectors of keycard-and-combat investigation, espionage intel terminals, trolley-problem moral choices with a hidden third way, weathered Mars PBR visuals, and glide phone motion controls with haptic feedback. A computer uses the keyboard and mouse.
 
@@ -33,6 +33,6 @@ On a phone, tap **DEPLOY** and allow motion sensors if the browser asks. On a co
 | Minimap | M | MAP |
 | Pause | P or Esc | PAUSE |
 
-Made by Val, VA3FOD
+Made by Val
 
 Campaign data is in [`mars-campaign.js`](mars-campaign.js), phone-motion math is in [`motion-controls.js`](motion-controls.js), desktop input is in [`desktop-input.js`](desktop-input.js), and career stats are in [`stats-store.js`](stats-store.js). Run `npm test` to execute the full test suite.
