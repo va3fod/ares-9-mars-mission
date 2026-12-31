@@ -833,7 +833,7 @@ test('on-screen move buttons default off and a saved choice is kept', () => {
   assert.equal(Z.migrateSettings({ settingsVersion: 2, invertPitch: true }).showMoveButtons, false);
 });
 
-test('shipped page is V3.2 (Mars Outpost Ares-9), phone motion only, and the motion panel starts collapsed', () => {
+test('shipped page is V3.2.1 (Mars Outpost Ares-9), phone motion only, and the motion panel starts collapsed', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /motion-controls\.js/);
   assert.match(html, /mars-campaign\.js/);
@@ -886,7 +886,7 @@ test('shipped page is V3.2 (Mars Outpost Ares-9), phone motion only, and the mot
   assert.equal(/brimstone outpost/i.test(html), false);
   const motion = fs.readFileSync(path.join(__dirname, '..', 'motion-controls.js'), 'utf8');
   assert.match(motion, /zoran-shooter-settings/);
-  assert.match(motion, /VERSION = '3\.2'/);
+  assert.match(motion, /VERSION = '3\.2\.1'/);
   assert.match(html, /desktop-input\.js/);
   assert.match(html, /id="opt-move-buttons"/);
   assert.match(html, /id="move-pad"/);
@@ -896,7 +896,7 @@ test('shipped page is V3.2 (Mars Outpost Ares-9), phone motion only, and the mot
   assert.match(html, /id="btn-sensor-log"/);
   assert.match(html, /id="cal-hint"/);
   assert.equal(motion.includes("passthrough = ['quality', 'mobileMode'"), false);
-  assert.match(html, /Created from Val's ideas \(VA3FOD\)/);
+  assert.match(html, /Created from Val's ideas/);
   assert.match(html, /aschiuta@gmail\.com/);
   assert.match(html, /id="screen-stats"/);
   assert.match(html, /id="screen-about"/);

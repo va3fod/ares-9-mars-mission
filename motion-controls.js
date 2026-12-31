@@ -40,7 +40,7 @@
   'use strict';
 
   const GRAVITY = 9.80665;
-  const VERSION = '3.2';
+  const VERSION = '3.2.1';
   const SETTINGS_VERSION = 2;
   const SETTINGS_KEY = 'zoran-shooter-settings';
   /* What V2.7 stored, when it stored anything. Used only to recognize
